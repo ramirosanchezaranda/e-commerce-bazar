@@ -1,8 +1,7 @@
-
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = import.meta.env.SUPABASE_URL;
-const supabaseKey = import.meta.env.SUPABASE_KEY;
+const url = import.meta.env.SUPABASE_URL;
+const key = import.meta.env.SUPABASE_KEY;
 
-export const supabase = createClient(supabaseUrl, supabaseKey);
-        
+// Sin las claves la página avisa que no pudo cargar, en lugar de romperse
+export const supabase = url && key ? createClient(url, key) : null;

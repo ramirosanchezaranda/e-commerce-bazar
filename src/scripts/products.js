@@ -1,5 +1,4 @@
-// Variables iniciales desde el servidor
-const { itemsPerPage, products: initialProducts } = window.initialData || { itemsPerPage: 12, products: [] };
+const itemsPerPage = 12;
 let currentPage = 1;
 
 // Función para cargar más productos
@@ -81,7 +80,7 @@ function createProductElement(product) {
         type="button"
         class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors w-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
         data-product='${JSON.stringify({
-          id: product.id,
+          id: String(product.id),
           name: product.name,
           price: product.price,
           image: product.image_url,

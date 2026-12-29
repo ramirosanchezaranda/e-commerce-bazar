@@ -1,5 +1,6 @@
 ---
 // Import components
+import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ProductGrid from '../components/ProductGrid.astro';
@@ -12,34 +13,25 @@ let error = null;
 const itemsPerPage = 12;
 
 try {
-  // Fetch products with pagination
+  if (!supabase) throw new Error('Faltan las claves de Supabase');
   const { data, error: supabaseError } = await supabase
     .from("products")
     .select('*')
     .range(0, itemsPerPage - 1);
 
-  console.log('Fetched data:', data);
-  console.log('Supabase Response:', { data, supabaseError });
 
   if (supabaseError) {
-    console.error('Supabase Error:', supabaseError);
-    console.error('Supabase Error Details:', supabaseError.details);
     throw new Error(supabaseError.message);
   }
 
   productList = data || [];
   isLoading = false;
 } catch (e) {
-  error = e instanceof Error ? e.message : 'Error al cargar los productos';
-  console.error('Error fetching products:', error);
+  error = 'No pudimos cargar los productos. Probá de nuevo en unos minutos.';
+  console.error('Error al cargar productos:', e);
   isLoading = false;
 }
 
-// Pasar variables al cliente
-const initialData = {
-  itemsPerPage,
-  products: productList
-};
 ---
 
 <!DOCTYPE html>
@@ -65,7 +57,6 @@ const initialData = {
     
     {error && (
       <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
-        <strong class="font-bold">Error: </strong>
         <span class="block sm:inline">{error}</span>
       </div>
     )}
