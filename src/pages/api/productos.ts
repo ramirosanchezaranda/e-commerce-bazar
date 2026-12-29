@@ -2,6 +2,10 @@ import type { APIRoute } from 'astro';
 import { supabase } from '../../db/supabase';
 
 export const GET: APIRoute = async ({ url }) => {
+  if (!supabase) {
+    return Response.json({ error: 'No disponible' }, { status: 503 });
+  }
+
   try {
     const start = parseInt(url.searchParams.get('start') || '0');
     const end = parseInt(url.searchParams.get('end') || '11');
